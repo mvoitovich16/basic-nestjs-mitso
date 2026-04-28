@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String    @id
+  email    String
+  name     String
+  password String
+  salt     String
+  posts    Post[]
+  comments Comment[]
+
+  @@map("users")
+}
+
+model Admin {
+  id       String @id
+  name     String
+  login    String @unique
+  password String
+
+  @@map("admins")
+}
+
+model Post {
+  id        String    @id
+  title     String
+  text      String
+  createdAt BigInt    @map("created_at")
+  userId    String?   @map("user_id")
+  user      User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comments  Comment[]
+
+  @@index([userId])
+  @@map("posts")
+}
+
+model Comment {
+  id        String  @id
+  text      String
+  createdAt BigInt  @map("created_at")
+  userId    String? @map("user_id")
+  postId    String? @map("post_id")
+  user      User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post      Post?   @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([postId])
+  @@map("comments")
+}

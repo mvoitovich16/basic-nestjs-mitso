@@ -1,0 +1,43 @@
+{
+  "root": true,
+  "env": {
+    "es2020": true,
+    "node": true
+  },
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "sourceType": "module",
+    "ecmaVersion": 2021,
+    "project": "./tsconfig.json"
+  },
+  "settings": {
+    "noInlineConfig": true,
+    "import/resolver": {
+      "node": {
+        "extensions": [".js", ".ts"]
+      }
+    }
+  },
+  "extends": [
+    "eslint:recommended",
+    "airbnb-base",
+    "plugin:@typescript-eslint/recommended",
+    "prettier"
+  ],
+  "rules": {
+    "import/extensions": "off",
+    "linebreak-style": "off",
+    "no-underscore-dangle": "off",
+    "import/prefer-default-export": "off",
+    "no-console": "off",
+    "no-useless-constructor": "off",
+    "no-empty-function": "off",
+    "class-methods-use-this": "off",
+    "default-param-last": "off",
+    "@typescript-eslint/no-explicit-any": "error",
+    "import/no-unresolved": "off",
+    "dot-notation": "off",
+    "prefer-destructuring": "off",
+    "lines-between-class-members": "off"
+  }
+}

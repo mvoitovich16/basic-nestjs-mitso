@@ -1,0 +1,12 @@
+node_modules
+build
+logs
+.git
+.gitignore
+.vscode
+npm-debug.log
+Dockerfile.postgres
+docker-compose.yml
+README.md
+DEFENSE_GUIDE.md
+PR_DESCRIPTION.md
