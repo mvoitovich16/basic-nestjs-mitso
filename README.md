@@ -1,6 +1,7 @@
 # Лабораторная 11 / NestJS (MITSO)
 
-Отдельный репозиторий: https://github.com/mvoitovich16/basic-nestjs-mitso
+Отдельный репозиторий: https://github.com/mvoitovich16/basic-nestjs-mitso  
+Ветка под задание: `task8/nestjs` (совпадает по коду с `main` на момент публикации).
 
 Проект - миграция Express-сервиса на NestJS, при этом сохранены PostgreSQL, Prisma, JWT auth, Docker и прежний REST API.
 
